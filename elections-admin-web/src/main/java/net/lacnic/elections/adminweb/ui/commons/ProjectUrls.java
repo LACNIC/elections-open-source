@@ -7,32 +7,28 @@ public final class ProjectUrls {
 	public static final String SOURCE_CODE = "https://github.com/LACNIC/elections-open-source";
 	public static final String CONTACT = "mailto:desarrollo@lacnic.net";
 
-	private static final String DOCUMENTATION_ROOT = "docs/";
+	private static final String DOCUMENTATION_SITE = "https://ghwww.labs.lacnic.net/elections-open-source/";
 
 	private ProjectUrls() {
 	}
 
 	public static String documentation() {
-		return contextRelative(DOCUMENTATION_ROOT);
+		return DOCUMENTATION_SITE;
 	}
 
 	public static String installationGuide() {
-		return contextRelative(DOCUMENTATION_ROOT + "manual.html");
+		return DOCUMENTATION_SITE + "manual.html";
 	}
 
 	public static String servicesDocumentation() {
-		return contextRelative(DOCUMENTATION_ROOT + "services.html");
+		return DOCUMENTATION_SITE + "services.html";
 	}
 
 	public static String releaseNotes() {
-		return contextRelative(DOCUMENTATION_ROOT + "release-notes.html");
+		return DOCUMENTATION_SITE + "release-notes.html";
 	}
 
 	public static String license() {
-		return contextRelative(DOCUMENTATION_ROOT + "LICENSE.txt");
-	}
-
-	private static String contextRelative(String path) {
-		return RequestCycle.get().getUrlRenderer().renderContextRelativeUrl(path);
+		return RequestCycle.get().getUrlRenderer().renderContextRelativeUrl("docs/LICENSE.txt");
 	}
 }
